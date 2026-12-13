@@ -134,6 +134,42 @@ function clean(s) {
   return decodeEntities(s.replace(/<[^>]*(>?)/g, (tag, close) => (close ? ' ' : tag))).replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * Add the posting URL's city segment to a location that names no city.
+ *
+ * Some tenants (careers.walmart.ca) fill the location span with the store's
+ * street ("152 ST", "-10153 KING GEORGE BLVD"), so location_filter never sees a
+ * city and drops every posting. The city is still in the TalentBrew path,
+ * /{lang?}/job/{city}/{slug}/{cat}/{id}. Only a non-empty location with no comma
+ * that does not already name that city is extended; "City, Region" locations are
+ * returned unchanged.
+ *
+ * @param {string} location @param {string} url
+ * @returns {string}
+ */
+export function withUrlCity(location, url) {
+  if (!location || location.includes(',')) return location;
+  let path;
+  try {
+    path = new URL(url).pathname;
+  } catch {
+    return location;
+  }
+  const m = path.match(/\/job\/([^/]+)\/[^/]+\/[^/]+\/[^/]+\/?$/);
+  if (!m) return location;
+  let slug;
+  try {
+    slug = decodeURIComponent(m[1]);
+  } catch {
+    return location;
+  }
+  const city = slug.split('-').filter(Boolean).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  if (!city) return location;
+  const norm = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  if (norm(location).includes(norm(city))) return location;
+  return `${location}, ${city}`;
+}
+
 /** Resolve the search-jobs list URL from api:/careers_url; default /en. */
 export function resolveListUrl(entry) {
   const raw = entry.api || entry.careers_url || '';
@@ -329,7 +365,7 @@ export function parseLegacyResults(html, origin) {
     const locM = inner.match(LEGACY_LOCATION_RE)
       || html.slice(a.index + a[0].length, anchors[n + 1]?.index ?? html.length).match(LEGACY_LOCATION_RE);
     seen.add(id);
-    out.push({ id, title, url, location: locM ? clean(locM[1]) : '' });
+    out.push({ id, title, url, location: withUrlCity(locM ? clean(locM[1]) : '', url) });
   }
   return out;
 }
@@ -392,7 +428,7 @@ export function parseModernResults(html, origin) {
     const locM = block.match(/__job-info--location[\s\S]*?<span>([\s\S]*?)<\/span>/)
       || block.match(LEGACY_LOCATION_RE);
     seen.add(id);
-    out.push({ id, title, url, location: locM ? clean(locM[1]) : '' });
+    out.push({ id, title, url, location: withUrlCity(locM ? clean(locM[1]) : '', url) });
   }
   return out;
 }

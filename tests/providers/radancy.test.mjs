@@ -972,6 +972,26 @@ try {
   } else {
     fail(`radancy.fetch() transient-recovery handling: jobs=${transientJobs?.length} attempts=${attemptsOnPage2} warnings=${JSON.stringify(transientWarnings)}`);
   }
+
+  // withUrlCity — careers.walmart.ca puts the store's STREET in the location
+  // span ("152 ST"); the city is only in the /job/{city}/... path, so without it
+  // location_filter dropped every posting.
+  const { withUrlCity } = radancyModule;
+  const wmUrl = 'https://careers.walmart.ca/job/surrey/can-stockperson-cartpusher/4853/104447743888';
+  if (withUrlCity('152 ST', wmUrl) === '152 ST, Surrey') pass('radancy.withUrlCity() appends the URL city to a street-only location');
+  else fail(`radancy.withUrlCity() street-only: ${JSON.stringify(withUrlCity('152 ST', wmUrl))}`);
+  if (withUrlCity('MARINE DR', 'https://careers.walmart.ca/job/north-vancouver/omni-customer-fulfillment-associate/4853/104406692112') === 'MARINE DR, North Vancouver') pass('radancy.withUrlCity() title-cases a hyphenated city slug');
+  else fail('radancy.withUrlCity() should turn north-vancouver into North Vancouver');
+  if (withUrlCity('Acton, Massachusetts', 'https://careers.unitedhealthgroup.com/job/acton/patient-service-representative/34088/98479156752') === 'Acton, Massachusetts'
+    && withUrlCity('Bingen am Rhein, Germany', 'https://careers.munichre.com/en/job/city/1-slug/3193/1') === 'Bingen am Rhein, Germany') pass('radancy.withUrlCity() leaves a "City, Region" location unchanged');
+  else fail('radancy.withUrlCity() must not touch a location that already has a comma');
+  if (withUrlCity('Surrey', wmUrl) === 'Surrey' && withUrlCity('', wmUrl) === '' && withUrlCity('152 ST', 'https://x.example/search-jobs') === '152 ST') pass('radancy.withUrlCity() keeps a location that names the city, an empty one, and a URL with no /job/ city');
+  else fail('radancy.withUrlCity() changed a location it should have kept');
+  const wmCard = '<li class="search-results-list__item"><a class="search-results-list__job-link" href="/job/surrey/can-stockperson-cartpusher/4853/104447743888" data-job-id="104447743888">(CAN) Stockperson/Cartpusher</a>'
+    + '<ul><li class="search-results-list__job-info--location"><i></i><span>152 ST</span></li></ul></li>';
+  const wmRows = parseResults('<html>' + wmCard + '</html>', 'https://careers.walmart.ca');
+  if (wmRows[0]?.location === '152 ST, Surrey') pass('radancy.parseResults() reports the URL city for a street-only Walmart card');
+  else fail(`radancy.parseResults() Walmart location = ${JSON.stringify(wmRows[0]?.location)}`);
 } catch (e) {
   fail(`radancy provider tests crashed: ${e.message}`);
 }
