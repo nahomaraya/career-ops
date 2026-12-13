@@ -16,7 +16,8 @@
  *   slug-mismatch  the company slug is neither equal to the report filename's slug
  *                  nor a hyphen-delimited leading part of it (or the reverse): the
  *                  report number is the key, so the role may be left out of the name
- *   unexpected-subdir  a subdirectory of output/ other than `diagnostics/`
+ *   unexpected-subdir  a subdirectory of output/ other than `diagnostics/` or a
+ *                  per-job review folder ({score}_{NNN}-{slug}, organize-output.mjs)
  *                  (report only: nothing is renamed, moved or deleted)
  *
  * Usage:
@@ -33,6 +34,8 @@ import { parseOutputName, slugFromReport } from './lib/output-names.mjs';
 
 // Agent working files that are not deliverables live in this one subdirectory.
 const ALLOWED_SUBDIR = 'diagnostics';
+// Per-job review folders written by organize-output.mjs (the `hunt` mode): {score}_{NNN}-{slug}.
+const JOB_FOLDER = /^\d\.\d_\d{3}-[a-z0-9-]+$/;
 // The single named exception: scan outputs of github-evidence.mjs. Both it and
 // evidence-freshness.mjs find the newest scan by directory + this filename shape,
 // so it must not be renamed or moved. Exact shape only; near-misses are judged normally.
@@ -95,7 +98,7 @@ export function checkOutputNames(outputDir, reportsDir) {
   for (const entry of readdirSync(outputDir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
     const file = entry.name;
     if (entry.isDirectory()) {
-      if (file !== ALLOWED_SUBDIR) {
+      if (file !== ALLOWED_SUBDIR && !JOB_FOLDER.test(file)) {
         findings.push({
           file,
           code: 'unexpected-subdir',
@@ -181,12 +184,14 @@ function selfTest() {
     for (const f of files) writeFileSync(join(dir, 'output', f), 'x');
     mkdirSync(join(dir, 'output', 'diagnostics'));  // allowed
     mkdirSync(join(dir, 'output', 'scratch'));      // flagged
+    mkdirSync(join(dir, 'output', '3.8_024-zep-engineer')); // per-job review folder: allowed
     const { checked, findings } = checkOutputNames(join(dir, 'output'), join(dir, 'reports'));
     const codes = Object.fromEntries(findings.map((f) => [f.file, f.code]));
     expect(checked === 14, `checked=${checked}`);
     expect(findings.length === 8, `findings=${findings.length}`);
     expect(codes['scratch'] === 'unexpected-subdir', 'unexpected-subdir');
     expect(!('diagnostics' in codes), 'diagnostics allowed');
+    expect(!('3.8_024-zep-engineer' in codes), 'job review folder allowed');
     expect(codes['024-acme-cv-david-gitman-2026-11-07.pdf'] === 'slug-mismatch', 'slug-mismatch');
     expect(codes['099-zep-cv-david-gitman-2026-11-07.pdf'] === 'unknown-report', 'unknown-report');
     expect(codes['024-zep-resume-2026-11-07.pdf'] === 'not-standard', 'not-standard');

@@ -1,0 +1,69 @@
+# "look for jobs" preset: scanner filters for a Canada-based, junior-to-Senior IC search
+# across software development, forward deployed engineering, AI/automation and SRE.
+#
+# These are top-level keys of portals.yml. Replace the matching keys in your own
+# portals.yml with these (keep your tracked_companies list), then run
+# `node validate-portals.mjs`. Adjust the cities and titles to your own search.
+# portals.yml's own comments explain the `word:` / `stem:` prefixes.
+
+location_filter:
+  always_allow:
+    - Canada
+  allow:
+    - Canada
+    - Vancouver
+    - Burnaby
+    - Toronto
+    - Montreal
+    - Calgary
+    - Ottawa
+    - Waterloo
+
+max_posting_age_days: 45
+
+title_filter:
+  positive:
+    - Software Developer
+    - Software Engineer
+    - Full Stack
+    - Full-Stack
+    - Fullstack
+    - Forward Deployed
+    - Site Reliability
+    - SRE
+    - AI Engineer
+    - Automation Engineer
+  # Junior through Senior stays in: Staff and above, managers and architects are dropped.
+  negative:
+    - word:Staff
+    - Principal
+    - word:Lead
+    - Manager
+    - Director
+    - Head of
+    - Architect
+    - word:Intern
+    - word:Interns
+    - Internship
+    # Stacks outside this search
+    - .NET
+    - 'Java '
+    - iOS
+    - Android
+    - PHP
+    - Embedded
+    - Firmware
+    - FPGA
+    - ASIC
+    - Blockchain
+    - Web3
+    - Crypto
+    - Salesforce Admin
+    - 'SAP '
+    - Oracle EBS
+    - Mainframe
+    - COBOL
+    - Customer Care Agent
+  seniority_boost:
+    - Intermediate
+    - New Grad

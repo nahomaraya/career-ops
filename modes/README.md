@@ -20,6 +20,7 @@ table in `AGENTS.md` (mirrored in `CLAUDE.md`).
 | `pipeline.md` | `pipeline` | Process the URL inbox (`data/pipeline.md`) |
 | `capture.md` | `capture` | Record a posting in the inbox without evaluating it |
 | `scan.md` | `scan` | Portal scanner (job discovery) |
+| `hunt.md` | `hunt` | "Look for jobs for me": scan + sweep, evaluate every match, markdown CV drafts in per-job score folders |
 | `discover.md` | `discover` | Resolve company names to scannable ATS boards for `portals.yml` |
 | `triage.md` | `triage` | Fast first-pass quick score before full evaluation |
 | `batch.md` | `batch` | Mass processing with headless workers |

@@ -2,6 +2,8 @@
 
 <p align="center">The open-source AI job search agent.</p>
 
+> **This fork** adds a review-first "look for jobs" workflow: `/career-ops hunt` scans and sweeps the job boards, scores every match, drafts a tailored markdown CV for each, and files every job in its own `output/` folder named by score, ready for you to review before you apply. Setup and filters: [presets/look-for-jobs](presets/look-for-jobs/README.md). Everything else is upstream [career-ops](https://github.com/career-ops-hq/career-ops).
+
 <p align="center">
   <a href="README.md">English</a> |
   <a href="README.es.md">Español</a> |
@@ -317,6 +319,7 @@ All of them share one router, `.agents/skills/career-ops/SKILL.md`, and the same
 | Command | What it does |
 | --- | --- |
 | [`scan`](modes/scan.md) | Scan portals and discover new offers |
+| [`hunt`](modes/hunt.md) | "Look for jobs for me": scan and sweep, score every match, draft a markdown CV for each one, and group them in `output/` folders named by score for review |
 | [`discover`](modes/discover.md) | Resolve a list of company names to scannable ATS boards. Previews by default; adds them to `portals.yml` only with `--write` (zero-token) |
 | [`pipeline`](modes/pipeline.md) | Process pending URLs from the inbox (`data/pipeline.md`) |
 | [`capture`](modes/capture.md) | Record a posting in the inbox (plus its JD text when you have it) without evaluating it. For "save this for later" |

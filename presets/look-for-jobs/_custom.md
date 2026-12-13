@@ -1,0 +1,9 @@
+# House rules: "look for jobs" preset
+
+Paste the bullets below into your own `modes/_custom.md`, under `## House Rules`
+(copy `modes/_custom.template.md` to `modes/_custom.md` first if you have none).
+Edit the country in the auto-add rule to match your search.
+
+- Markdown-first CVs: for every tailored CV, write the markdown version and stop. Render the PDF only after the candidate has edited it and says it is ready, building the PDF from their edited version.
+- One folder per job, named by score: every evaluated job gets `output/{score}_{NNN}-{company}-{role}/`, so sorting `output/` by name puts the best matches first. It holds the markdown CV draft `{NNN}-{company}-cv-{candidate}-{date}.md` (only when the score clears `auto_pdf_score_threshold`, default 3.0; the copy in this folder is the one the candidate edits), a hardlink of the report `{NNN}-{company}-report.md` (the same file as `reports/NNN-*.md`, which stays where the tracker links it), and later the cover letter. Jobs under the gate get a folder with the report only. Point the report's PDF/CV line at the draft inside the folder. When rendering a PDF, build it from that edited draft and write the PDF/HTML into the same folder. `node organize-output.mjs` keeps the folders in step, including renaming one when its score changes.
+- Auto-add employers to portals.yml: when a scan or board sweep finds a real, named employer (not an aggregator or staffing agency) with a role in Canada that passed the filters and was evaluated, add it to `tracked_companies` with `node discover-ats.mjs --in <file> --write` without asking, then run `node validate-portals.mjs` and say what was added. Skip employers already tracked, blacklisted ones, and boards whose ownership looks wrong. (Delete this rule if you want to approve each company yourself: `hunt` then previews and asks.)
