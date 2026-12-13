@@ -480,3 +480,43 @@ test('unscoped native fetchJson uses the direct connector while preserving globa
   });
   assert.equal(nativeResult.status, 0, describeSpawn(nativeResult));
 });
+
+test('a Job Bank host offers ALPN http/1.1, other non-Workday hosts still send none', async () => {
+  const { createDirectConnect, needsHttp11Alpn } = await import('../../providers/_tls-connect.mjs');
+
+  // www.jobbank.gc.ca resets a ClientHello with no ALPN list (ECONNRESET) and
+  // answers 200 when it offers http/1.1.
+  assert.equal(needsHttp11Alpn('www.jobbank.gc.ca'), true);
+  assert.equal(needsHttp11Alpn('JobBank.gc.ca'), true);
+  assert.equal(needsHttp11Alpn('bc.jobbank.gc.ca.'), true);
+  assert.equal(needsHttp11Alpn('notjobbank.gc.ca'), false);
+  assert.equal(needsHttp11Alpn('jobbank.gc.ca.example.org'), false);
+  assert.equal(needsHttp11Alpn('boards-api.greenhouse.io'), false);
+  assert.equal(needsHttp11Alpn(undefined), false);
+
+  const { default: tlsMod } = await import('node:tls');
+  const origTlsConnect = tlsMod.connect;
+  const captured = [];
+  tlsMod.connect = (opts) => {
+    captured.push(opts);
+    const sock = new EventEmitter();
+    sock.setKeepAlive = () => sock;
+    sock.setNoDelay = () => sock;
+    sock.destroy = () => sock;
+    queueMicrotask(() => sock.emit('error', new Error('stop')));
+    return sock;
+  };
+  const connectTo = (connect, hostname) => new Promise((resolve) => {
+    connect({ hostname, host: hostname, protocol: 'https:', port: 443 }, () => resolve());
+  });
+  try {
+    await connectTo(createDirectConnect({ ALPNProtocols: ['h2'] }), 'www.jobbank.gc.ca');
+    await connectTo(createDirectConnect(), 'boards-api.greenhouse.io');
+  } finally {
+    tlsMod.connect = origTlsConnect;
+  }
+  const [jobbank, other] = captured;
+  assert.deepEqual(jobbank.ALPNProtocols, ['http/1.1'], 'a caller ALPN list is replaced by http/1.1');
+  assert.equal('ciphers' in jobbank, false, 'Job Bank keeps Node default ciphers');
+  assert.equal('ALPNProtocols' in other, false, 'another host still sends no ALPN list');
+});

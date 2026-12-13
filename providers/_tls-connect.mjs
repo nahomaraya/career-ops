@@ -11,6 +11,8 @@
 //   browser-like ClientHello: BROWSER_LIKE_TLS below, with ALPN `h2, http/1.1`.
 //   undici reads the protocol the server picked from the socket, so such a
 //   connection runs HTTP/2 when the server chooses it.
+// - A host whose firewall resets a ClientHello with no ALPN list (Job Bank,
+//   *.jobbank.gc.ca) offers ALPN `http/1.1`, as undici's own connector does.
 // - Every other host gets Node's default TLS options with no ALPN list, as
 //   node:https sends it.
 //
@@ -30,6 +32,16 @@ const WORKDAY_HOST_RE = /(?:^|\.)myworkday(?:jobs|site)\.com\.?$/i;
 /** True for a Workday careers host: `*.myworkdayjobs.com` or `*.myworkdaysite.com`. */
 export function isWorkdayHost(hostname) {
   return typeof hostname === 'string' && WORKDAY_HOST_RE.test(hostname);
+}
+
+// Hosts that reset the TLS handshake (ECONNRESET) when the ClientHello carries
+// no ALPN extension, and answer normally when it offers `http/1.1`. Measured on
+// www.jobbank.gc.ca, 2026-12-12.
+const ALPN_HTTP11_HOST_RE = /(?:^|\.)jobbank\.gc\.ca\.?$/i;
+
+/** True for a host that needs ALPN `http/1.1` in its ClientHello. */
+export function needsHttp11Alpn(hostname) {
+  return typeof hostname === 'string' && ALPN_HTTP11_HOST_RE.test(hostname);
 }
 
 // The key share groups Chrome offers, the post-quantum hybrid first. OpenSSL
@@ -112,8 +124,9 @@ function resolveServerName(servername, configuredServername, host, hostname) {
 
 /**
  * Create an undici-compatible `connect(opts, callback)` function. A caller's
- * `ALPNProtocols` is always dropped: a Workday host gets BROWSER_LIKE_TLS, and
- * every other host sends no ALPN list. Other TLS options the caller passes
+ * `ALPNProtocols` is always dropped: a Workday host gets BROWSER_LIKE_TLS, a
+ * needsHttp11Alpn() host offers `http/1.1`, and every other host sends no ALPN
+ * list. Other TLS options the caller passes
  * (`ca`, `ciphers`, …) override BROWSER_LIKE_TLS.
  *
  * @param {Record<string, any>} [connectOpts]
@@ -172,6 +185,7 @@ export function createDirectConnect(connectOpts = {}) {
         const tlsOpts = {
           highWaterMark: 16384,
           ...(isWorkdayHost(resolvedServername ?? hostname) ? BROWSER_LIKE_TLS : {}),
+          ...(needsHttp11Alpn(resolvedServername ?? hostname) ? { ALPNProtocols: ['http/1.1'] } : {}),
           ...tlsBaseOpts,
           ...(ipcPath !== undefined ? { path: ipcPath } : { host: hostname, port: portNum }),
           ...(resolvedServername ? { servername: resolvedServername } : {}),
