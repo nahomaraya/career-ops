@@ -1,5 +1,54 @@
 # Changelog
 
+## [0.20.0](https://github.com/career-ops-hq/career-ops/compare/web-v0.19.0...web-v0.20.0) (2026-12-13)
+
+
+### Features
+
+* **providers:** add 34 ATS providers ported from jobcrawl (Nordic, European and US small-business systems) ([#8900](https://github.com/career-ops-hq/career-ops/issues/8900)) ([b3e53fa](https://github.com/career-ops-hq/career-ops/commit/b3e53fad69cd9c7ed857a6d957bf8a37c76c1385))
+* **web:** date sorts on every Pipeline tab ([#8565](https://github.com/career-ops-hq/career-ops/issues/8565)) ([9a373b9](https://github.com/career-ops-hq/career-ops/commit/9a373b97250737b83be1c143fb9f76f8c50681cc))
+* **web:** explain each Pipeline tab and the score bands, fold empty stages ([#8430](https://github.com/career-ops-hq/career-ops/issues/8430)) ([3a983ca](https://github.com/career-ops-hq/career-ops/commit/3a983ca34029a42efa8fec8f7a59d4b968245b77))
+* **web:** limit a scheduled scan to chosen days of the week ([#8474](https://github.com/career-ops-hq/career-ops/issues/8474)) ([cc7585f](https://github.com/career-ops-hq/career-ops/commit/cc7585f582e074ad5c32a26d84baa61264448826))
+* **web:** set a scheduled scan's time limit per job or by environment ([#8471](https://github.com/career-ops-hq/career-ops/issues/8471)) ([31284b4](https://github.com/career-ops-hq/career-ops/commit/31284b4197894c24a07b3ee7e27e1253b5a0d65a))
+* **web:** show a scheduler outside the app as Ready from the runner's tick ([#8472](https://github.com/career-ops-hq/career-ops/issues/8472)) ([766cd54](https://github.com/career-ops-hq/career-ops/commit/766cd54b31f0008b5cda55821cd41ec11c09e909))
+* **web:** show commute time per posting and filter Pipeline by it ([#8478](https://github.com/career-ops-hq/career-ops/issues/8478)) ([bf97848](https://github.com/career-ops-hq/career-ops/commit/bf978481b264230d45a2bc8f3e5cafa9c178254c))
+* **web:** show the job description and report beside the CV Studio editor ([#8672](https://github.com/career-ops-hq/career-ops/issues/8672)) ([4220d92](https://github.com/career-ops-hq/career-ops/commit/4220d9281a2ad5efd769076aa65c3c98e3756891)), closes [#7409](https://github.com/career-ops-hq/career-ops/issues/7409)
+* **web:** sort Pipeline by posted and reposted date ([#8429](https://github.com/career-ops-hq/career-ops/issues/8429)) ([ed3f658](https://github.com/career-ops-hq/career-ops/commit/ed3f6587f972996f687b955ea9d6449de05cf2fd))
+
+
+### Bug Fixes
+
+* **eval:** resolve language.modes_dir once for every evaluation engine ([#8682](https://github.com/career-ops-hq/career-ops/issues/8682)) ([cf9f8da](https://github.com/career-ops-hq/career-ops/commit/cf9f8da45b3f01ef88b40b97b49e9fe536597f73))
+* **inbox-skip:** rebuild pipeline.md byte for byte, keeping each line's own ending ([#8964](https://github.com/career-ops-hq/career-ops/issues/8964)) ([c0c8538](https://github.com/career-ops-hq/career-ops/commit/c0c85386c28e26734d12852dffbe2a20419841c3))
+* **onboarding:** start setup on a greeting, catch the copied example profile, offer the first scan ([#8793](https://github.com/career-ops-hq/career-ops/issues/8793)) ([2eef67e](https://github.com/career-ops-hq/career-ops/commit/2eef67ec3c4f341b8f431c071339c31f67df8a43))
+* read compound number words in jd-years and keep "Needs review" evaluations when clearing workers ([#8561](https://github.com/career-ops-hq/career-ops/issues/8561)) ([bc4462b](https://github.com/career-ops-hq/career-ops/commit/bc4462b34aab6eba17f41b8368e700b067b6f13a))
+* **ui-server:** validate IPv4 and IPv6 hosts and harden help and browser launch ([#8669](https://github.com/career-ops-hq/career-ops/issues/8669)) ([e038134](https://github.com/career-ops-hq/career-ops/commit/e0381344568d916ee58e1ac37352ac4a4274cac0))
+* **url-key:** one dedup key for apply-form, iframe and click-id spellings of the same posting ([#8337](https://github.com/career-ops-hq/career-ops/issues/8337)) ([95b33d0](https://github.com/career-ops-hq/career-ops/commit/95b33d0f523faabec375a1911688894d2ad3063a))
+* **web:** a German user got US Letter, and the warning blamed their country code ([#8997](https://github.com/career-ops-hq/career-ops/issues/8997)) ([1d4125d](https://github.com/career-ops-hq/career-ops/commit/1d4125d62bb9414335f072472916da452eed936e))
+* **web:** an empty scheduled-job filter list keeps the user's portals.yml list ([#8473](https://github.com/career-ops-hq/career-ops/issues/8473)) ([d64aef8](https://github.com/career-ops-hq/career-ops/commit/d64aef883653abaa687ace4ce4a87af873151253))
+* **web:** capture failed worker streams in bug reports ([#8915](https://github.com/career-ops-hq/career-ops/issues/8915)) ([b47e74e](https://github.com/career-ops-hq/career-ops/commit/b47e74e1dce5b2823ccfefa2793c1a4b01bb60d6))
+* **web:** compare account part only in install-scan-schedule.ps1 ([#8349](https://github.com/career-ops-hq/career-ops/issues/8349)) ([#8388](https://github.com/career-ops-hq/career-ops/issues/8388)) ([7d0fb58](https://github.com/career-ops-hq/career-ops/commit/7d0fb589120a9af59ea46170154679155165f010))
+* **web:** fail follow-up writes when the code root has no seeder; name both roots in path-resolver ([#8595](https://github.com/career-ops-hq/career-ops/issues/8595)) ([ee02771](https://github.com/career-ops-hq/career-ops/commit/ee02771fee7bd42928d9803b432b1127aafee1ef))
+* **web:** fall back to Apply when the application link does not navigate ([#8952](https://github.com/career-ops-hq/career-ops/issues/8952)) ([536ba12](https://github.com/career-ops-hq/career-ops/commit/536ba12e7afe7589a238e0649688000d96b608f7)), closes [#8943](https://github.com/career-ops-hq/career-ops/issues/8943)
+* **web:** group Analytics archetypes by the user's _profile.md table ([#8642](https://github.com/career-ops-hq/career-ops/issues/8642)) ([56449e2](https://github.com/career-ops-hq/career-ops/commit/56449e2bd0c9a537de44c65f495d02b7ae4eaf52))
+* **web:** handle scheduler status timeouts ([#8345](https://github.com/career-ops-hq/career-ops/issues/8345)) ([101c1b4](https://github.com/career-ops-hq/career-ops/commit/101c1b455c1db5149aa5534944dc63b85a48e6db))
+* **web:** harden API request handling: run-log fields, output folder lookup, body caps ([#8791](https://github.com/career-ops-hq/career-ops/issues/8791)) ([cf03afc](https://github.com/career-ops-hq/career-ops/commit/cf03afcaafc1dedd0fd0d10c2c98696971cf8f87))
+* **web:** read a posting's visible text before the worker's WebFetch ([#7507](https://github.com/career-ops-hq/career-ops/issues/7507)) ([#7563](https://github.com/career-ops-hq/career-ops/issues/7563)) ([645419a](https://github.com/career-ops-hq/career-ops/commit/645419a8197f4961f185ca57ad747fda2632c108))
+* **web:** record the HTTP method in the bug reporter's [api] log line ([#8674](https://github.com/career-ops-hq/career-ops/issues/8674)) ([02c39d6](https://github.com/career-ops-hq/career-ops/commit/02c39d6de09b4314a239120e93636315ab13dde8))
+* **web:** render quick-evaluate errors as visible alerts ([#8949](https://github.com/career-ops-hq/career-ops/issues/8949)) ([cefafa5](https://github.com/career-ops-hq/career-ops/commit/cefafa505b87792bf533478f9f55ffe8b5df6459))
+* **web:** reuse native ATS job descriptions during evaluation ([#8394](https://github.com/career-ops-hq/career-ops/issues/8394)) ([7b034e2](https://github.com/career-ops-hq/career-ops/commit/7b034e2e406a81073a16020a66dc3db219daf099))
+* **web:** satisfy Claude CLI fencing in application kit ([#8925](https://github.com/career-ops-hq/career-ops/issues/8925)) ([a33e680](https://github.com/career-ops-hq/career-ops/commit/a33e680fa39be95cd17df109f5cf74e4d6384660))
+* **web:** say so when an evaluation exits cleanly without a report ([#8453](https://github.com/career-ops-hq/career-ops/issues/8453)) ([149d645](https://github.com/career-ops-hq/career-ops/commit/149d64533e67732c808175ced8c3c40847908cb3))
+* **web:** say stopped, not closed, in the no-score legend text ([#8463](https://github.com/career-ops-hq/career-ops/issues/8463)) ([a101cdd](https://github.com/career-ops-hq/career-ops/commit/a101cdd99f1d2a9a67f0dc50ff3a065548cb9b7a))
+* **web:** size the portal health check's timeout to portals.yml ([#8631](https://github.com/career-ops-hq/career-ops/issues/8631)) ([#8632](https://github.com/career-ops-hq/career-ops/issues/8632)) ([5a90242](https://github.com/career-ops-hq/career-ops/commit/5a90242f126a197225a3b4033a9c24ba19ea0da7))
+* **web:** survive a markdown code fence around the cv-json envelope ([#8332](https://github.com/career-ops-hq/career-ops/issues/8332)) ([1fa4168](https://github.com/career-ops-hq/career-ops/commit/1fa41688b5934b02e9d3e4562b04fb7f67e04257))
+* **web:** write the scheduled scan overlay owner-only ([#8411](https://github.com/career-ops-hq/career-ops/issues/8411)) ([312883c](https://github.com/career-ops-hq/career-ops/commit/312883ca4c594e93a17eebf1cdf52b6bcb0cb3e0))
+
+
+### Performance Improvements
+
+* **web:** cache scan-history indexes between requests ([#8377](https://github.com/career-ops-hq/career-ops/issues/8377)) ([f4857b0](https://github.com/career-ops-hq/career-ops/commit/f4857b07915474f357b7d0030923e8219aded2f8))
+
 ## [0.19.0](https://github.com/career-ops-hq/career-ops/compare/web-v0.18.0...web-v0.19.0) (2026-12-01)
 
 
