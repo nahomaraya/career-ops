@@ -2,7 +2,7 @@
 
 <p align="center">The open-source AI job search agent.</p>
 
-> **This fork** adds a review-first "look for jobs" workflow: `/career-ops hunt` scans and sweeps the job boards, scores every match, drafts a tailored markdown CV for each, and files every job in its own `output/` folder named by score, ready for you to review before you apply. Setup and filters: [presets/look-for-jobs](presets/look-for-jobs/README.md). Everything else is upstream [career-ops](https://github.com/career-ops-hq/career-ops).
+> **This fork** adds a review-first "look for jobs" workflow: `/career-ops hunt` scans and sweeps the job boards, scores every match, drafts a tailored markdown CV for each, and files every job in its own `output/` folder named by score, ready for you to review before you apply. When you pick one, `/career-ops apply` opens the application in a Playwright browser, fills each field from that job's CV and your profile, and stops before Submit so you send it yourself ([how the fill works](docs/APPLY_AUTOFILL.md)). Setup and filters: [presets/look-for-jobs](presets/look-for-jobs/README.md). Everything else is upstream [career-ops](https://github.com/career-ops-hq/career-ops).
 
 <p align="center">
   <a href="README.md">English</a> |
