@@ -90,4 +90,4 @@ Applies to onboarding, building or updating `cv.md`, `expand`, `intake`, `interv
      - Never auto-fill or submit an application without showing me first.
      - Never edit a system file to customize my setup -- put it here. -->
 
-(none yet -- add yours above)
+- Never create an account on a job site or ATS (Workday, etc.) for me, and never pick a password for me. When an application needs an account or a sign-in, stop and let me create it or sign in myself in the open browser window, then continue filling the form. (Set 2026-12-12.)
